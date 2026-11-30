@@ -1,20 +1,25 @@
 ---
-import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
-import BackToPrevious from "@components/BackToPrevious.astro";
-import { SITE } from "@consts";
+// A wrong address: say so, then offer the way back in: the latest notes.
+import Base from '../layouts/Base.astro';
+import NotesTable from '../components/notes/NotesTable.astro';
+import { getNotes } from '../lib/notes';
+import { ui } from '../config';
+
+const recent = (await getNotes()).slice(0, 5);
 ---
 
-<Layout title="404" description={SITE.DESCRIPTION}>
-  <Container>
-    <div class="mt-16 grid place-items-center gap-3">
-      <h4 class="animate text-2xl font-semibold text-black dark:text-white">
-        404: Page not found
-      </h4>
-      <span class="animate">
-        <BackToPrevious href="/">Go to home page</BackToPrevious>
-      </span>
-    </div>
-  </Container>
-</Layout>
+<Base title="Page not found" noindex>
+  <div class="max-w-wide mx-auto px-4 pt-12">
+    <h1 class="mono text-2xl font-medium">404</h1>
+    <p class="text-muted mt-4">{ui.notFound}</p>
+    {recent.length > 0 && (
+      <section class="mt-10">
+        <h2 class="mono text-muted mb-2 text-xs font-normal">{ui.recent}</h2>
+        <NotesTable notes={recent} label={ui.recentNotes} />
+      </section>
+    )}
+    <p class="mono mt-6 text-sm">
+      <a href="/notes">{ui.allNotesLink}</a>
+    </p>
+  </div>
+</Base>

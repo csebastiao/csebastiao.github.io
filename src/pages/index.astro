@@ -1,134 +1,27 @@
 ---
-import Layout from "@layouts/Layout.astro";
-import Container from "@components/Container.astro";
-import { SITE, HOME } from "@consts";
-import ArrowCard from "@components/ArrowCard.astro";
-import Link from "@components/Link.astro";
-import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
-import PublicationCard from "@components/PublicationCard.astro";
-import SocialIcons from "@components/SocialIcons.astro";
+import Base from '../layouts/Base.astro';
+import NotesTable from '../components/notes/NotesTable.astro';
+import { getNotes } from '../lib/notes';
+import { monoline, site, ui } from '../config';
 
-const blog = (await getCollection("blog"))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
-
-const publications: CollectionEntry<"publications">[] = (
-  await getCollection("publications")
-)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_PUBLICATIONS_ON_HOMEPAGE);
+const notes = await getNotes();
+const recent = notes.slice(0, monoline.homeCount);
 ---
 
-<Layout title={HOME.TITLE} description={HOME.DESCRIPTION}>
-  <Container>
-    <aside data-pagefind-ignore>
-      <h1 class="animate font-semibold text-black dark:text-white">
-        Welcome to my web page 👋
-      </h1>
-      <div class="space-y-16">
-        <section>
-          <article class="space-y-4">
-            <span class="animate">
-              <p>
-                My name is Clément Sebastiao. I am currently a PhD Student at the 
-                <Link href="https://nerds.itu.dk/">
-                  NERDS
-                </Link>
-                group at the 
-                <Link href="https://en.itu.dk/">
-                  IT University of Copenhagen
-                </Link>
-                , funded by the EU Horizon Project 
-                <Link href="https://www.just-streets.eu/">
-                  Just Streets
-                </Link>
-                .
-              </p>
-              <p>
-                You can also find my
-                <Link href="https://csebastiao.github.io/publications/">
-                  publications
-                </Link>
-                , my 
-                <Link href="https://csebastiao.github.io/cv/">
-                  CV
-                </Link>
-                , and all the random things I dare to say on the Internet on my 
-                <Link href="https://csebastiao.github.io/blog/">
-                  blog
-                </Link>
-                !
-              </p>
-            </span>
-
-        <section class="animate space-y-6">
-          <span class="animate">
-            <h4 class="font-semibold text-black dark:text-white">
-              Reach out to me
-            </h4>
-            <article>
-              <p>
-                If you want to get in touch with me about something or just to say
-                hi, reach out on social media or send me an email. I would (most likely) love to hear from you !
-              </p>
-            </article>
-            <SocialIcons icon_size={'text-3xl'} />
-          </span>
-        </section>
-
-        <section class="animate space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-y-2">
-            <h2 class="font-semibold text-black dark:text-white">
-              Research Interests
-            </h2>
-          </div>
-          <ul class="not-prose flex flex-col gap-4">
-            <li>Urban Data Science</li>
-            <li>Applied Network Science</li>
-            <li>Sustainable and Just Mobility</li>
-            <li>... and many more !</li>
-          </ul>
-        </section>
-
-        <section class="animate space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-y-2">
-            <h2 class="font-semibold text-black dark:text-white">
-              Recent research
-            </h2>
-            <Link href="/publications"> See all research </Link>
-          </div>
-          <ul class="not-prose flex flex-col gap-4">
-            {
-              publications.map((publication) => (
-                <li>
-                  <PublicationCard entry={publication} />
-                </li>
-              ))
-            }
-          </ul>
-        </section>
-
-        <section class="animate space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-y-2">
-            <h2 class="font-semibold text-black dark:text-white">
-              Latest posts
-            </h2>
-            <Link href="/blog"> See all posts </Link>
-          </div>
-          <ul class="not-prose flex flex-col gap-4">
-            {
-              blog.map((post) => (
-                <li>
-                  <ArrowCard entry={post} />
-                </li>
-              ))
-            }
-          </ul>
-        </section>
-
-      </div>
-    </aside>
-  </Container>
-</Layout>
+<Base description={site.description} home>
+  <div class="max-w-wide mx-auto px-4 pt-12">
+    {site.lede && <p class="max-w-content text-lg leading-relaxed text-pretty">{site.lede}</p>}
+    {recent.length > 0 && (
+      <section class="mt-12">
+        <NotesTable notes={recent} label={ui.recentNotes} />
+        {notes.length > recent.length && (
+          <p class="mono mt-4 text-sm">
+            <a href="/notes" class="no-underline hover:underline">
+              {ui.allCount(notes.length)}
+            </a>
+          </p>
+        )}
+      </section>
+    )}
+  </div>
+</Base>
