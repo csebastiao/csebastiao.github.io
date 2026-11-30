@@ -35,6 +35,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: warn
   deploy:
+    needs: check
     runs-on: ubuntu-latest
     environment:
       name: github-pages
