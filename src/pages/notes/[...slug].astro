@@ -46,7 +46,7 @@ const { Content, remarkPluginFrontmatter } = await render(note);
           {ui.notes}
         </a>{' '}
         / <time datetime={isoDate(date)}>{isoDate(date)}</time>
-        {tags.length > 0 && ` / ${tags.map((t) => `#${t}`).join(' ')}`}
+        {tags.length > 0 && ` / ${tags.map((t:string) => `#${t}`).join(' ')}`}
       </p>
       <h1 class="mono mt-3 text-2xl leading-snug font-medium">{title}</h1>
       <p class="mono text-muted mt-2 text-xs">

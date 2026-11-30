@@ -47,12 +47,6 @@ export default defineConfig({
       mdastPlugins: [noteLinks(noteIds('./src/content/notes')), math],
       hastPlugins: [sourceGutter],
     }),
-    // Both themes as CSS variables on --surface (monoline.css). The high-contrast pair keeps
-    // comments above AA; the defaults set them near 3:1.
-    shikiConfig: {
-      themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
-      defaultColor: false,
-    },
   },
   integrations: [
     mdx(),

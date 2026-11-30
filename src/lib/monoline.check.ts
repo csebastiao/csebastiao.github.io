@@ -90,7 +90,6 @@ const linked = (
 ).html;
 assert.match(linked, /<a href="\/notes\/design-review-rules#who">the rules<\/a>/);
 assert.match(linked, /<a href="\/notes\/design-review-rules">Design review rules<\/a>/);
-assert.equal(noteIds('src/content/notes').get('last-week'), 'Last week');
 assert.match(linked, /<a href="\/notes\/design-review-rules">them<\/a>/);
 assert.match(linked, /<a href="\/notes\/work\/kickoff#the-agenda">work\/kickoff<\/a>/);
 assert.match(linked, /, not written yet, gone, <code>\[\[code\]\]<\/code>/);

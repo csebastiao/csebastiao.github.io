@@ -34,7 +34,7 @@ const schema = [
     inLanguage: locale,
     publisher: { '@type': seo.jsonLd.type, name: seo.jsonLd.name, url: home },
   },
-  ...jsonLd.map((d) => ({ '@context': 'https://schema.org', ...d })),
+  ...jsonLd.map((d:object) => ({ '@context': 'https://schema.org', ...d })),
 ];
 // prevent </script> injection
 const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c');
