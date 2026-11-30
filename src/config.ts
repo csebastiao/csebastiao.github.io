@@ -6,7 +6,7 @@ export const site = {
   locale: 'en', // BCP 47, e.g. 'en', 'ko'
   author: 'Clément Sebastiao', // Fictional demo author. Replace with your name
   // The README line on the home page, above the table of notes. One or two sentences.
-  lede: 'Work in progress.',
+  lede: 'I am Clément Sebastiao, welcome to my webpage! On this website you can find more about me, my publications, and my ramblings.',
 } as const;
 
 // The header links, in order. Lowercase labels: the header prints them as paths, `/notes`.
@@ -14,8 +14,6 @@ export const nav = {
   header: [
     { label: 'notes', href: '/notes' },
     { label: 'publications', href: '/publications'},
-    { label: 'cv', href: '/CV.pdf' },
-    { label: 'cv of failure', href: '/CV_of_failure.pdf'},
     { label: 'about', href: '/about' },
   ],
 } as const;
@@ -30,7 +28,7 @@ export const monoline = {
   // The source gutter: Markdown markers beside headings, quotes, lists, code and footnotes.
   // false hides them (the markup keeps its data-md attributes).
   gutter: true,
-  homeCount: 12, // rows in the home table; the rest are on /notes
+  homeCount: 3, // rows in the home table; the rest are on /notes
 };
 
 export const features = {
