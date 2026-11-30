@@ -28,16 +28,6 @@ jobs:
       - run: pnpm check:contrast
       - run: pnpm build
       # Thresholds (mobile, 95+ on all four categories) live in lighthouserc.json
-      # - run: pnpm dlx @lhci/cli@0.15.1 autorun
+      - run: pnpm dlx @lhci/cli@0.15.1 autorun
       # Internal links only; external ones are somebody else's uptime
       - run: pnpm dlx linkinator@8.1.0 dist --recurse --skip '^https?://(?!(localhost|127\.0\.0\.1|\[::1\])[:/])'
-  deploy:
-    needs: check
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
