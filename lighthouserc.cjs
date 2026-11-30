@@ -10,8 +10,6 @@ const DIST = 'dist';
 const PAGES = [
   '/index.html',
   '/notes/',
-  '/notes/billing-rebuild-log/',
-  '/notes/css-for-notes/',
   '/about/',
 ];
 
