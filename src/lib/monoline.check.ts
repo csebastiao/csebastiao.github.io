@@ -76,7 +76,7 @@ assert.match(String((await mdxToJs('A gap $g$ here.', opts)).code), /"katex"/);
 console.log('math: ok');
 
 // Links between notes as an editor writes them: ./file.md and [[wikilinks]].
-const { noteIds, noteLinks, linkedIds, resolveFileLink } = await import('./note-links.ts');
+const { noteLinks, linkedIds, resolveFileLink } = await import('./note-links.ts');
 const ids = new Map([
   ['design-review-rules', 'Design review rules'],
   ['work/kickoff', undefined],
