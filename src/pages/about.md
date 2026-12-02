@@ -26,7 +26,7 @@ I worked in 4 different countries and 7 different research groups, including the
 
 ## CV
 
-You can find my CV [here](../public/CV.pdf), or alternatively my CV of Failure [here](../public/CV_of_failure.pdf).
+You can find my CV [here](/CV.pdf), or alternatively my CV of Failure [here](/CV_of_failure.pdf).
 
 You can check my previous [publications](/publications) for some examples of my published work. 
 
@@ -41,3 +41,7 @@ You can find me on the following websites:
 ## Contact
 
 You can contact me at [clse@itu.dk](mailto:clse@itu.dk).
+
+## Credits
+
+This website is using the [Astro](https://astro.build/) template [Monoline](https://github.com/ondelva/astro-theme-monoline/tree/main) by Ondelva.
