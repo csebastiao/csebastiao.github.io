@@ -44,4 +44,4 @@ You can contact me at [clse@itu.dk](mailto:clse@itu.dk).
 
 ## Credits
 
-This website is using the [Astro](https://astro.build/) template [Monoline](https://github.com/ondelva/astro-theme-monoline/tree/main) by Ondelva.
+This website is using the [Astro](https://astro.build/) template [Monoline](https://github.com/ondelva/astro-theme-monoline/tree/main) by Ondelva. The favicon used is made from [favicon.io](https://favicon.io/) using a [Twemoji](https://github.com/twitter/twemoji). The color theme is [Flexoki](https://stephango.com/flexoki) by Steph Ango.
