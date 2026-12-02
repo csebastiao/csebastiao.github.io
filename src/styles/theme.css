@@ -22,7 +22,7 @@
   --surface: light-dark(#F2F0E5, #1C1B1A);
   --foreground: light-dark(#100F0F, #CECDC3);
   --muted: light-dark(#6F6E69, #878580); /* meta, captions, bylines */
-  --border: light-dark(#1C1B1A, #F2F0E5);
+  --border: light-dark(#F2F0E5, #1C1B1A);
   --primary: light-dark(#5E409D, #8B7EC8);
   --primary-hover: light-dark(#8B7EC8, #5E409D);
 }
